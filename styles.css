@@ -43,7 +43,7 @@ html {
 body {
   margin: 0;
   min-height: 100vh;
-  font-family: "Inter", system-ui, sans-serif;
+  font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   background:
     radial-gradient(circle at top center, rgba(0, 113, 227, 0.08), transparent 28%),
     linear-gradient(180deg, #fbfbfd 0%, var(--bg) 38%, #f1f2f4 100%);
@@ -68,6 +68,70 @@ body::before {
 
 body[data-theme="dark"]::before {
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.05), transparent 22%);
+}
+
+.site-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 28px 8px 0;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.site-footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+.site-footer a:hover,
+.site-footer a:focus-visible {
+  color: var(--accent);
+}
+
+.info-page {
+  width: min(760px, 100%);
+  margin: 72px auto 0;
+  padding: clamp(28px, 6vw, 56px);
+}
+
+.info-page h1 {
+  margin: 12px 0 18px;
+  font-size: clamp(2.4rem, 7vw, 4.8rem);
+  line-height: 0.96;
+  letter-spacing: -0.055em;
+}
+
+.info-page h2 {
+  margin-top: 34px;
+}
+
+.info-page p,
+.info-page li {
+  color: var(--muted);
+  line-height: 1.72;
+}
+
+.info-page p a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+}
+
+.info-page__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+@media (max-width: 640px) {
+  .site-footer {
+    align-items: flex-start;
+    flex-direction: column;
+  }
 }
 
 img {
@@ -380,7 +444,14 @@ body[data-theme="dark"] .photo-frame__backdrop {
     linear-gradient(180deg, rgba(20, 24, 34, 0.72), rgba(10, 12, 18, 0.38));
 }
 
+.photo-frame picture {
+  display: block;
+}
+
 .photo-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
   position: relative;
   z-index: 1;
   border-radius: 30px;
@@ -635,14 +706,13 @@ body[data-theme="dark"] .filter-chip.is-active {
 }
 
 .reveal {
-  opacity: 0;
-  transform: translateY(24px);
-  transition: opacity 500ms ease, transform 500ms ease;
+  opacity: 1;
+  transform: none;
 }
 
 .reveal.is-visible {
   opacity: 1;
-  transform: translateY(0);
+  transform: none;
 }
 
 @media (max-width: 980px) {

@@ -1,3 +1,4 @@
+<!DOCTYPE html>
 <html lang="en"><head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,10 +8,90 @@
     <meta property="og:description" content="Apple troubleshooting, software QA, defect documentation, team training, and practical AI-assisted workflow experience.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://iahmedot.com/">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+    <meta property="og:image" content="https://iahmedot.com/assets/og-portfolio.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Ahmed AlOtaibi — QA, IT Support and Technical Operations">
+    <meta property="og:site_name" content="Ahmed AlOtaibi">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Ahmed AlOtaibi | QA, IT Support &amp; Technical Operations">
+    <meta name="twitter:description" content="Apple troubleshooting, software QA, defect documentation, team training, and practical AI-assisted workflow experience.">
+    <meta name="twitter:image" content="https://iahmedot.com/assets/og-portfolio.jpg">
+    <meta name="twitter:image:alt" content="Ahmed AlOtaibi — QA, IT Support and Technical Operations">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://iahmedot.com/">
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="styles.css">
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Person",
+            "@id": "https://iahmedot.com/#person",
+            "name": "Ahmed AlOtaibi",
+            "url": "https://iahmedot.com/",
+            "image": "https://iahmedot.com/assets/IMG_9739.jpeg",
+            "email": "mailto:iAhmedOT@gmail.com",
+            "jobTitle": "QA, IT Support and Technical Operations Professional",
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "San Francisco",
+              "addressRegion": "CA",
+              "addressCountry": "US"
+            },
+            "sameAs": [
+              "https://github.com/iAhmedOT",
+              "https://www.linkedin.com/in/iahmedot"
+            ],
+            "knowsAbout": [
+              "Software quality assurance",
+              "Technical support",
+              "Technical operations",
+              "Bug reproduction",
+              "Regression validation",
+              "Technical documentation",
+              "macOS and iOS support",
+              "AI-assisted workflows"
+            ],
+            "knowsLanguage": [
+              {
+                "@type": "Language",
+                "name": "Arabic"
+              },
+              {
+                "@type": "Language",
+                "name": "English"
+              }
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://iahmedot.com/#website",
+            "url": "https://iahmedot.com/",
+            "name": "Ahmed AlOtaibi — Professional Portfolio",
+            "description": "Professional portfolio for Ahmed AlOtaibi, focused on QA, IT support, technical support, and technical operations roles.",
+            "inLanguage": "en-US",
+            "publisher": {
+              "@id": "https://iahmedot.com/#person"
+            }
+          },
+          {
+            "@type": "ProfilePage",
+            "@id": "https://iahmedot.com/#profile",
+            "url": "https://iahmedot.com/",
+            "name": "Ahmed AlOtaibi | QA, IT Support & Technical Operations",
+            "isPartOf": {
+              "@id": "https://iahmedot.com/#website"
+            },
+            "mainEntity": {
+              "@id": "https://iahmedot.com/#person"
+            },
+            "inLanguage": "en-US"
+          }
+        ]
+      }
+    </script>
   </head>
   <body data-theme="light">
     <div class="page-shell">
@@ -48,22 +129,36 @@
           <div class="hero-visual">
             <div class="photo-frame">
               <div class="photo-frame__backdrop"></div>
-              <img src="assets/IMG_9739.jpeg" alt="Portrait of Ahmed AlOtaibi">
+              <picture>
+                <source
+                  type="image/webp"
+                  srcset="assets/ahmed-portrait-480.webp 480w, assets/ahmed-portrait-960.webp 960w"
+                  sizes="(max-width: 360px) calc(100vw - 64px), 249px"
+                >
+                <img
+                  src="assets/IMG_9739.jpeg"
+                  alt="Portrait of Ahmed AlOtaibi"
+                  width="960"
+                  height="1280"
+                  decoding="async"
+                  fetchpriority="high"
+                >
+              </picture>
             </div>
           </div>
         </section>
 
         <section class="stats-strip reveal" aria-label="Selected highlights">
           <article class="stat-item">
-            <p class="stat-item__value" data-count="1200">0</p>
+            <p class="stat-item__value">1200+</p>
             <p class="stat-item__label">technical support cases handled</p>
           </article>
           <article class="stat-item">
-            <p class="stat-item__value" data-count="98">0</p>
+            <p class="stat-item__value">98/100</p>
             <p class="stat-item__label">customer satisfaction score</p>
           </article>
           <article class="stat-item">
-            <p class="stat-item__value" data-count="150">0</p>
+            <p class="stat-item__value">150+</p>
             <p class="stat-item__label">employees trained</p>
           </article>
         </section>
@@ -120,11 +215,11 @@
               <p class="section-tag">Experience</p>
               <h2>Apple support, software QA, and team training</h2>
             </div>
-            <div class="timeline-filters" role="tablist" aria-label="Timeline filters">
-              <button class="filter-chip is-active" data-filter="all" type="button">All</button>
-              <button class="filter-chip" data-filter="support" type="button">Support</button>
-              <button class="filter-chip" data-filter="training" type="button">Training</button>
-              <button class="filter-chip" data-filter="qa" type="button">QA</button>
+            <div class="timeline-filters" role="group" aria-label="Filter experience">
+              <button class="filter-chip is-active" data-filter="all" type="button" aria-pressed="true">All</button>
+              <button class="filter-chip" data-filter="support" type="button" aria-pressed="false">Support</button>
+              <button class="filter-chip" data-filter="training" type="button" aria-pressed="false">Training</button>
+              <button class="filter-chip" data-filter="qa" type="button" aria-pressed="false">QA</button>
             </div>
           </div>
 
@@ -307,6 +402,14 @@
           </div>
         </section>
       </main>
+      <footer class="site-footer">
+        <span>© Ahmed AlOtaibi</span>
+        <nav aria-label="Site information">
+          <a href="/privacy.html">Privacy</a>
+          <a href="/sitemap.xml">Sitemap</a>
+          <a href="/llms.txt">Agent guide</a>
+        </nav>
+      </footer>
     </div>
 
     <script src="script.js"></script>

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://iahmedot.com/sitemap.xml

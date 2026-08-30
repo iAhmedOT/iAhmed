@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Precision Gallery mockup for Ahmed AlOtaibi — QA, IT support, and technical operations.">
+  <title>Ahmed AlOtaibi — Precision Gallery</title>
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #11110f;
+      --ivory: #f3efe5;
+      --paper: #faf7ef;
+      --muted: #6d6a62;
+      --line: rgba(17, 17, 15, .22);
+      --line-strong: rgba(17, 17, 15, .72);
+      --focus: #aa4d22;
+      --serif: Iowan Old Style, Baskerville, "Times New Roman", serif;
+      --sans: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
+      --max: 1280px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; overflow-x: clip; }
+    body {
+      margin: 0;
+      overflow-x: clip;
+      background: var(--ivory);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.55;
+      text-rendering: optimizeLegibility;
+    }
+    img { display: block; max-width: 100%; }
+    figure { margin: 0; }
+    a { color: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    :focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
+    .skip-link {
+      position: fixed; left: 1rem; top: 1rem; z-index: 20;
+      padding: .75rem 1rem; background: var(--ink); color: var(--paper);
+      transform: translateY(-180%);
+    }
+    .skip-link:focus { transform: translateY(0); }
+    .shell { width: min(calc(100% - 48px), var(--max)); margin-inline: auto; }
+    .rule { border-top: 1px solid var(--line-strong); }
+    .kicker, .index, .meta, .mode-button, .nav a, .button, .proof-label, .project-tag {
+      font-size: .72rem; font-weight: 650; letter-spacing: .13em; text-transform: uppercase;
+    }
+
+    .site-header {
+      display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
+      min-height: 82px; border-bottom: 1px solid var(--line-strong);
+    }
+    .brand { font-family: var(--serif); font-size: 1.08rem; text-decoration: none; }
+    .brand, .header-action, .footer a { display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; }
+    .nav { display: flex; gap: 28px; }
+    .nav a { text-decoration: none; padding-block: 14px; }
+    .header-action { justify-self: end; }
+    .email-link { text-underline-offset: 5px; text-decoration-thickness: 1px; }
+
+    .hero {
+      min-height: min(810px, calc(100svh - 82px));
+      display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(330px, .58fr);
+      gap: clamp(44px, 8vw, 124px); align-items: stretch;
+      padding-block: clamp(54px, 8vw, 108px);
+    }
+    .hero-copy { display: flex; flex-direction: column; justify-content: space-between; min-width: 0; }
+    .hero-intro { max-width: 850px; }
+    .kicker { margin: 0 0 42px; color: var(--muted); }
+    h1, h2, h3, p { overflow-wrap: break-word; }
+    h1 {
+      max-width: 930px; margin: 0;
+      font: 400 clamp(3.75rem, 7.3vw, 7.6rem)/.88 var(--serif);
+      letter-spacing: -.055em;
+    }
+    h1 em { font-weight: 400; }
+    .hero-bottom {
+      display: grid; grid-template-columns: minmax(0, 480px) auto;
+      gap: 32px; align-items: end; margin-top: 70px;
+    }
+    .lede { margin: 0; font-size: clamp(1.05rem, 1.4vw, 1.28rem); line-height: 1.55; }
+    .button {
+      min-height: 50px; display: inline-flex; align-items: center; justify-content: center;
+      gap: 12px; padding: 0 22px; border: 1px solid var(--ink); text-decoration: none;
+      transition: background-color .2s ease, color .2s ease;
+    }
+    .button-primary { background: var(--ink); color: var(--paper); }
+    .button-primary:hover { background: transparent; color: var(--ink); }
+    .button span { font-size: 1rem; letter-spacing: 0; }
+    .portrait { position: relative; min-height: 570px; background: #c9c3b6; overflow: hidden; }
+    .portrait img { width: 100%; height: 100%; object-fit: cover; object-position: center 23%; filter: grayscale(100%) contrast(1.06); }
+    .portrait-caption {
+      position: absolute; inset: auto 0 0; display: flex; justify-content: space-between; gap: 12px;
+      padding: 14px 16px; background: rgba(17,17,15,.9); color: var(--paper);
+      font-size: .68rem; letter-spacing: .1em; text-transform: uppercase;
+    }
+
+    .proof-section { background: var(--ink); color: var(--paper); padding-block: clamp(74px, 10vw, 140px); }
+    .section-head {
+      display: grid; grid-template-columns: 100px minmax(0, 1fr) auto; gap: 24px;
+      align-items: start; border-top: 1px solid rgba(250,247,239,.52); padding-top: 22px;
+    }
+    .section-head h2 { max-width: 760px; margin: 0; font: 400 clamp(2.65rem, 5.1vw, 5.7rem)/.94 var(--serif); letter-spacing: -.04em; }
+    .mode-button {
+      min-width: 188px; min-height: 48px; border: 1px solid rgba(250,247,239,.62);
+      padding: 0 16px; color: inherit; background: transparent; cursor: pointer;
+    }
+    .mode-button:hover { background: var(--paper); color: var(--ink); }
+    .mode-status { display: block; margin-top: 8px; color: #bdb8ae; font-size: .76rem; text-align: right; }
+
+    .proof-rail {
+      margin-top: clamp(64px, 9vw, 120px); perspective: 1300px;
+      display: grid; gap: 0;
+    }
+    .proof {
+      display: grid; grid-template-columns: 100px minmax(190px, .7fr) minmax(0, 1.2fr);
+      gap: 24px; padding: 32px 0; border-top: 1px solid rgba(250,247,239,.27);
+      transform-origin: left center; transform: rotateY(-1.7deg) translateZ(0);
+      transition: transform .25s ease, background-color .25s ease;
+    }
+    .proof:last-child { border-bottom: 1px solid rgba(250,247,239,.27); }
+    .proof:hover { transform: rotateY(0); background: rgba(250,247,239,.035); }
+    .proof-number { font: italic 400 1.4rem/1 var(--serif); }
+    .proof h3 { margin: 0 0 8px; font: 400 clamp(1.55rem, 2.2vw, 2.45rem)/1.06 var(--serif); }
+    .proof-label { color: #bdb8ae; }
+    .proof-summary { margin: 0; max-width: 690px; font-size: 1rem; color: #e5e0d6; }
+    .detail { display: none; margin: 18px 0 0; padding-left: 1.1rem; color: #c9c4ba; }
+    .detail li + li { margin-top: 8px; }
+    body[data-evidence="detail"] .detail { display: block; }
+
+    .method { padding-block: clamp(86px, 12vw, 170px); }
+    .method-grid { display: grid; grid-template-columns: 100px minmax(260px, .7fr) minmax(0, 1fr); gap: 24px; }
+    .method h2 { margin: 0; font: 400 clamp(2.5rem, 4.8vw, 5.3rem)/.95 var(--serif); letter-spacing: -.04em; }
+    .method-copy { align-self: end; max-width: 560px; }
+    .method-copy p { margin: 0 0 28px; font-size: 1.08rem; }
+    .method-steps { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line-strong); }
+    .method-steps li { display: grid; grid-template-columns: 52px 1fr; padding: 14px 0; border-bottom: 1px solid var(--line); }
+
+    .projects { padding-block: 0 clamp(92px, 12vw, 170px); }
+    .projects .section-head { color: var(--ink); border-color: var(--line-strong); grid-template-columns: 100px 1fr; }
+    .project-list { margin-top: 66px; border-top: 1px solid var(--line-strong); }
+    .project {
+      display: grid; grid-template-columns: 100px minmax(220px, .65fr) minmax(0, 1fr) auto;
+      gap: 24px; align-items: start; padding: 32px 0; border-bottom: 1px solid var(--line);
+    }
+    .project h3 { margin: 0; font: 400 clamp(1.6rem, 2.2vw, 2.4rem)/1.05 var(--serif); }
+    .project p { max-width: 620px; margin: 0; color: #4d4b46; }
+    .project a { min-width: 44px; min-height: 44px; display: grid; place-items: center; font-size: 1.25rem; text-decoration: none; border: 1px solid var(--line-strong); }
+
+    .contact { background: var(--paper); padding-block: clamp(82px, 11vw, 150px); }
+    .contact-grid { display: grid; grid-template-columns: 100px minmax(0, 1fr); gap: 24px; }
+    .contact h2 { max-width: 980px; margin: 0; font: 400 clamp(3.1rem, 7vw, 7.2rem)/.9 var(--serif); letter-spacing: -.055em; }
+    .contact-bottom { grid-column: 2; display: flex; justify-content: space-between; align-items: end; gap: 32px; margin-top: 60px; }
+    .contact-bottom p { max-width: 500px; margin: 0; color: var(--muted); }
+    .footer { min-height: 86px; display: flex; justify-content: space-between; align-items: center; gap: 24px; border-top: 1px solid var(--line-strong); }
+    .footer-links { display: flex; gap: 22px; }
+
+    @media (max-width: 800px) {
+      .shell { width: min(calc(100% - 32px), var(--max)); }
+      .site-header { grid-template-columns: 1fr auto; min-height: 68px; }
+      .nav { display: none; }
+      .hero { grid-template-columns: 1fr; min-height: 0; gap: 40px; padding-block: 44px 64px; }
+      .hero-copy { display: block; }
+      .kicker { margin-bottom: 28px; }
+      h1 { font-size: clamp(3.25rem, 15vw, 5.2rem); }
+      .hero-bottom { grid-template-columns: 1fr; margin-top: 38px; }
+      .button { width: 100%; }
+      .portrait { min-height: 0; aspect-ratio: 4 / 5; }
+      .section-head { grid-template-columns: 52px 1fr; }
+      .mode-control { grid-column: 2; margin-top: 18px; }
+      .mode-button { width: 100%; }
+      .mode-status { text-align: left; }
+      .proof { grid-template-columns: 52px 1fr; transform: none; }
+      .proof-content { grid-column: 2; }
+      .method-grid { grid-template-columns: 52px 1fr; }
+      .method h2, .method-copy { grid-column: 2; }
+      .method-copy { margin-top: 34px; }
+      .projects .section-head { grid-template-columns: 52px 1fr; }
+      .project { grid-template-columns: 52px 1fr auto; }
+      .project > div { grid-column: 2 / -1; }
+      .project a { grid-column: 3; grid-row: 1; }
+      .contact-grid { grid-template-columns: 52px 1fr; }
+      .contact-bottom { display: grid; grid-column: 2; margin-top: 42px; }
+      .footer { align-items: flex-start; flex-direction: column; padding-block: 28px; }
+    }
+
+    @media (max-width: 430px) {
+      .shell { width: calc(100% - 28px); }
+      .brand { font-size: .98rem; }
+      .header-action { font-size: .67rem; }
+      h1 { font-size: clamp(3rem, 15.2vw, 4rem); }
+      .hero { padding-top: 38px; }
+      .hero-bottom { margin-top: 32px; }
+      .section-head, .proof, .method-grid, .projects .section-head, .contact-grid { grid-template-columns: 40px minmax(0, 1fr); gap: 14px; }
+      .proof { padding: 28px 0; }
+      .project { grid-template-columns: 40px minmax(0, 1fr) 44px; gap: 14px; }
+      .contact h2 { font-size: clamp(2.7rem, 14vw, 4rem); }
+      .footer-links { flex-wrap: wrap; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+      .proof, .proof:hover { transform: none; }
+    }
+  </style>
+</head>
+<body data-evidence="concise">
+  <a class="skip-link" href="#main">Skip to evidence</a>
+  <header class="site-header shell">
+    <a class="brand" href="#top" aria-label="Ahmed AlOtaibi, back to top">Ahmed AlOtaibi</a>
+    <nav class="nav" aria-label="Primary navigation">
+      <a href="#evidence">Evidence</a>
+      <a href="#method">Method</a>
+      <a href="#work">Work</a>
+    </nav>
+    <a class="header-action email-link" href="mailto:iAhmedOT@gmail.com">Email Ahmed</a>
+  </header>
+
+  <main id="main">
+    <section class="hero shell" id="top" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <div class="hero-intro">
+          <p class="kicker">San Francisco · QA · IT Support · Technical Operations</p>
+          <h1 id="hero-title">Turning unclear failures into <em>clear evidence.</em></h1>
+        </div>
+        <div class="hero-bottom">
+          <p class="lede">I’m Ahmed AlOtaibi. My background spans Apple technical support, Location Framework QA, team training, and practical AI-assisted workflows.</p>
+          <a class="button button-primary" href="mailto:iAhmedOT@gmail.com">Email Ahmed <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <figure class="portrait">
+        <picture>
+          <source srcset="../../assets/ahmed-portrait-480.webp 480w, ../../assets/ahmed-portrait-960.webp 960w" sizes="(max-width: 800px) calc(100vw - 32px), 36vw" type="image/webp">
+          <img src="../../assets/IMG_9739.jpeg" alt="Portrait of Ahmed AlOtaibi" width="960" height="1280" decoding="async" fetchpriority="high">
+        </picture>
+        <figcaption class="portrait-caption"><span>Ahmed AlOtaibi</span><span>San Francisco, CA</span></figcaption>
+      </figure>
+    </section>
+
+    <section class="proof-section" id="evidence" aria-labelledby="evidence-title">
+      <div class="shell">
+        <div class="section-head">
+          <span class="index">01</span>
+          <h2 id="evidence-title">Selected evidence, ordered by relevance.</h2>
+          <div class="mode-control">
+            <button class="mode-button" id="evidence-mode" type="button" aria-pressed="false" aria-controls="proof-rail">Show detailed evidence</button>
+            <span class="mode-status" id="mode-status" aria-live="polite">Concise mode</span>
+          </div>
+        </div>
+
+        <div class="proof-rail" id="proof-rail">
+          <article class="proof">
+            <span class="proof-number">01</span>
+            <div>
+              <p class="proof-label">Featured QA experience · Apple · Jun–Nov 2025</p>
+              <h3>Location Framework QA Test Engineer</h3>
+            </div>
+            <div class="proof-content">
+              <p class="proof-summary">Tested Location Framework features across releases, validated regressions, reproduced bugs, and documented findings for engineering follow-up.</p>
+              <ul class="detail">
+                <li>Executed test plans in workflows using Swift, XCTest, Jenkins, regression validation, and release-readiness checks.</li>
+                <li>Recorded what failed, what was verified, and what needed another pass so engineering teams could act without guessing.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="proof">
+            <span class="proof-number">02</span>
+            <div>
+              <p class="proof-label">Technical support · Apple · 2021–2026</p>
+              <h3>High-volume troubleshooting with ownership</h3>
+            </div>
+            <div class="proof-content">
+              <p class="proof-summary">Troubleshot hardware, software, account, and device issues across Apple products and services while keeping next steps clear.</p>
+              <ul class="detail">
+                <li>Gathered symptoms, narrowed likely causes, and moved issues toward resolution or appropriate escalation.</li>
+                <li>Explained technical constraints directly to customers and teammates in a high-volume environment.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="proof">
+            <span class="proof-number">03</span>
+            <div>
+              <p class="proof-label">Training · Apple · 2023</p>
+              <h3>Technical enablement for 150+ employees</h3>
+            </div>
+            <div class="proof-content">
+              <p class="proof-summary">Created and delivered training for technical workflows, onboarding readiness, and customer-facing troubleshooting.</p>
+              <ul class="detail">
+                <li>Converted complex technical concepts into repeatable, coachable guidance.</li>
+                <li>Supported technical knowledge, workflow consistency, and service readiness.</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="method shell" id="method" aria-labelledby="method-title">
+      <div class="method-grid rule">
+        <span class="index">02</span>
+        <h2 id="method-title">A calm method for ambiguous problems.</h2>
+        <div class="method-copy">
+          <p>I do my best work when the answer is not obvious yet. The goal is not just to identify a failure—it is to leave the next person with evidence they can use.</p>
+          <ol class="method-steps">
+            <li><span>01</span><strong>Gather signals</strong></li>
+            <li><span>02</span><strong>Reproduce behavior</strong></li>
+            <li><span>03</span><strong>Document evidence</strong></li>
+            <li><span>04</span><strong>Recommend the next step</strong></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="projects shell" id="work" aria-labelledby="work-title">
+      <div class="section-head">
+        <span class="index">03</span>
+        <h2 id="work-title">Selected work</h2>
+      </div>
+      <div class="project-list">
+        <article class="project">
+          <span class="index">01</span>
+          <h3>KXSF Radio V2</h3>
+          <div>
+            <p class="project-tag">Native iOS release readiness</p>
+            <p>Directed product requirements and physical-device acceptance for a standalone SwiftUI rebuild, including automated tests, Simulator UI checks, and an iOS archive.</p>
+          </div>
+          <span aria-hidden="true">—</span>
+        </article>
+        <article class="project">
+          <span class="index">02</span>
+          <h3>AI Output Review Tool</h3>
+          <div>
+            <p class="project-tag">AI evaluation · local first</p>
+            <p>Defined direction and acceptance-tested a browser-based QA workspace for scoring AI responses and classifying failure patterns.</p>
+          </div>
+          <a href="/ai-output-review/" aria-label="Open AI Output Review Tool">↗</a>
+        </article>
+        <article class="project">
+          <span class="index">03</span>
+          <h3>Agent-based workflows</h3>
+          <div>
+            <p class="project-tag">Technical operations</p>
+            <p>Operate AI-assisted research, coding, and QA workflows with explicit requirements, evidence review, integration troubleshooting, and human approval.</p>
+          </div>
+          <span aria-hidden="true">—</span>
+        </article>
+      </div>
+    </section>
+
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <div class="contact-grid shell">
+        <span class="index">04</span>
+        <h2 id="contact-title">Need someone who can find the signal?</h2>
+        <div class="contact-bottom">
+          <p>Open to QA, IT support, technical support engineering, and technical operations opportunities.</p>
+          <a class="button button-primary" href="mailto:iAhmedOT@gmail.com">iAhmedOT@gmail.com <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer shell">
+    <span>© Ahmed AlOtaibi</span>
+    <div class="footer-links">
+      <a href="https://github.com/iAhmedOT" rel="noreferrer">GitHub</a>
+      <a href="https://www.linkedin.com/in/iahmedot" rel="noreferrer">LinkedIn</a>
+      <a href="mailto:iAhmedOT@gmail.com">Email</a>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      const button = document.querySelector('#evidence-mode');
+      const status = document.querySelector('#mode-status');
+      if (!button || !status) return;
+
+      button.addEventListener('click', () => {
+        const detailed = document.body.dataset.evidence !== 'detail';
+        document.body.dataset.evidence = detailed ? 'detail' : 'concise';
+        button.setAttribute('aria-pressed', String(detailed));
+        button.textContent = detailed ? 'Show concise evidence' : 'Show detailed evidence';
+        status.textContent = detailed ? 'Detailed mode' : 'Concise mode';
+      });
+    })();
+  </script>
+</body>
+</html>
