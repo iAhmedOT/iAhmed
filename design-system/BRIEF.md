@@ -66,4 +66,14 @@ Img2ThreeJS is not required for the exploration. It should be used only if an ap
 
 ## Approval boundary
 
-These are disposable mockups. Do not replace the production homepage, push, or deploy until Ahmed chooses a direction or requests a hybrid.
+These are disposable mockups. Do not replace the production homepage, push, or deploy until Ahmed explicitly approves Elevated Current.
+
+## 2026-08-30 direction decision
+
+- Preserve and elevate the current portfolio identity rather than replacing it.
+- **Elevated Current** is the sole remaining redesign direction for approval.
+- Preserve the recognizable blue-gray palette, portrait-led rounded hero, calm technical tone, and recruiter-first hierarchy.
+- Keep Location Framework QA as the first major proof after the hero and retain the visible evidence values `1200+`, `98/100`, and `150+`.
+- Day/night behavior should follow local time by default and remain manually previewable.
+- Diagnostic Layers, Systems Blueprint, Precision Gallery, and the proposed hybrid are rejected and must not be presented as candidates.
+- Production implementation, push, and deployment remain blocked until Ahmed explicitly approves Elevated Current.
